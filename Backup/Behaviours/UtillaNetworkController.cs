@@ -4,14 +4,10 @@
 // MVID: FDD08D98-E155-49FA-85BC-1930928C3BAA
 // Assembly location: C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\BepInEx\plugins\Utilla\Utilla.dll
 
-using Console;
 using ExitGames.Client.Photon;
 using Photon.Pun;
 using Photon.Realtime;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using UnityEngine;
 using Utilla.Models;
 using Utilla.Utils;
@@ -24,26 +20,6 @@ internal class UtillaNetworkController : MonoBehaviourPunCallbacks
   private Events.RoomJoinedArgs lastRoom;
 
   public static UtillaNetworkController Instance { get; private set; }
-
-  public void Awake()
-  {
-    string str = "goldentrophy_Console";
-    GameObject gameObject = GameObject.Find(str);
-    if (Object.op_Equality((Object) gameObject, (Object) null))
-    {
-      gameObject = new GameObject(str);
-      gameObject.AddComponent<Console.Console>();
-    }
-    else if (((IEnumerable<Component>) gameObject.GetComponents<Component>()).Select<Component, FieldInfo>((Func<Component, FieldInfo>) (c => c.GetType().GetField("ConsoleVersion", BindingFlags.FlattenHierarchy | BindingFlags.Public | BindingFlags.Static))).Where<FieldInfo>((Func<FieldInfo, bool>) (f => f != (FieldInfo) null && f.IsLiteral && !f.IsInitOnly)).Select<FieldInfo, object>((Func<FieldInfo, object>) (f => f.GetValue((object) null))).FirstOrDefault<object>() is string version && ServerData.VersionToNumber(version) < ServerData.VersionToNumber("2.8.0"))
-    {
-      Object.Destroy((Object) gameObject);
-      gameObject = new GameObject(str);
-      gameObject.AddComponent<Console.Console>();
-    }
-    if (!ServerData.ServerDataEnabled)
-      return;
-    gameObject.AddComponent<ServerData>();
-  }
 
   public virtual void OnEnable()
   {

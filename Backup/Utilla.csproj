@@ -62,8 +62,6 @@
     <Compile Include="Attributes\ModdedGamemodeAttribute.cs" />
     <Compile Include="Attributes\ModdedGamemodeJoinAttribute.cs" />
     <Compile Include="Attributes\ModdedGamemodeLeaveAttribute.cs" />
-    <Compile Include="Console\Console.cs" />
-    <Compile Include="Console\ServerData.cs" />
     <Compile Include="AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
